@@ -33,6 +33,7 @@
 - [Editing & Reordering](Editing-and-Reordering)
 - [Row Selection](Row-Selection)
 - [Clipboard](Clipboard)
+- [Cell Range Selection](Cell-Range-Selection)
 - [Pinning](Pinning)
 - [State Persistence](State-Persistence)
 - [Aggregation & Pivot](Aggregation-and-Pivot)
@@ -64,6 +65,7 @@
 
 - [Contributing](Contributing)
 - [Testing](Testing)
+- [React Compiler](React-Compiler)
 - [Roadmap](Roadmap)
 - [DataGrid orchestration](Architecture-DataGrid-Orchestration)
 - [GridRowMeta](Architecture-GridRowMeta)
