@@ -34,6 +34,7 @@
 - [Row Selection](Row-Selection)
 - [Clipboard](Clipboard)
 - [Cell Range Selection](Cell-Range-Selection)
+- [Undo & Redo](Undo-Redo)
 - [Pinning](Pinning)
 - [State Persistence](State-Persistence)
 - [Aggregation & Pivot](Aggregation-and-Pivot)
@@ -48,6 +49,7 @@
 - [Toolbar Customization](Toolbar-Customization)
 - [Export (CSV, Excel, JSON, Print)](Export-Guide)
 - [PDF Export](PDF-Export)
+- [AI Toolkit (Schema & Validator)](AI-Toolkit)
 
 **Customization**
 
