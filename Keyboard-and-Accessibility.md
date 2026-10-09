@@ -41,6 +41,9 @@ With [`cellSelection`](Cell-Range-Selection) on (v3.3), on a data cell:
 | **Escape** | Collapse the range to the anchor (when not editing). |
 | **Ctrl+V** (Cmd+V) | Paste tab-separated text into the editable cells from the range's top-left cell (v3.4, see [Clipboard](Clipboard#-paste-from-excel-and-google-sheets-v34)). Off with `disableClipboardPaste`. |
 | **Delete** / **Backspace** | On a range of more than one cell: empty its editable cells in one edit (v3.4). Off with `disableRangeClear`. |
+| **Ctrl+D** (Cmd+D) | Fill down: copy the range's top row into the rows below it, in one edit (v3.5, see [Fill Handle](Fill-Handle)). The browser's bookmark shortcut does not fire. Off with `disableFillHandle`. |
+| **Ctrl+R** (Cmd+R) | Fill right: copy the range's left column into the columns right of it, in one edit (v3.5). The browser's reload shortcut does not fire. Off with `disableFillHandle`. |
+| **Escape** during a fill-handle drag | Cancel the fill: nothing is written and the range goes back (v3.5). |
 
 With `undoRedo` on (v3.4, see [Undo & Redo](Undo-Redo)), while focus is on a cell and no editor is open:
 
@@ -72,9 +75,24 @@ When an edit ends, focus returns to the edited cell unless you moved it elsewher
 | **Enter** / **Space** | Sort the column (asc → desc → none), replacing the sort model; with `multiSort`, or with **Shift** held, the column is added to (or updated or removed from) the sort model instead, as a header click or shift-click does. On the select-all header: select or clear all rows. |
 | **Alt+ArrowDown** or **Ctrl+Enter** (Cmd+Enter) | Open the column menu. |
 | **Alt+ArrowRight** / **Alt+ArrowLeft** | Widen / narrow the column by 10px (with **Shift**: 50px). Not for `resizable: false` columns. |
-| **ArrowDown** | Move to the first row. |
+| **ArrowDown** | Move to the first row; with `headerFilters`, to the column's filter cell. |
 
 In the column menu, **ArrowUp** / **ArrowDown** / **Home** / **End** move between items, **Enter** / **Space** choose one, and **Escape** or **Tab** closes the menu. Focus returns to the column header.
+
+### Header filter row
+
+With `headerFilters` (v3.5, see [Header Filters](Header-Filters)) the filter row sits between the column headers and the first row. Its cells are navigation stops like any other cell:
+
+| Key | Action |
+| :--- | :--- |
+| **ArrowDown** / **ArrowUp** | To the first row / back to the column header. Arrow keys from the first row go up to the filter row. |
+| **ArrowLeft** / **ArrowRight**, **Home** / **End** | Along the filter row. |
+| **Enter** / **Space** | Focus the cell's text box or select. On "Custom filter": open the toolbar's filter panel. |
+| Typing a character | Start a new value in the text box (text and number columns). |
+| **Alt+ArrowDown** or **Ctrl+Enter** (Cmd+Enter) | Open the operator menu; it works like the column menu. |
+| **Delete** / **Backspace** | Clear the column's filter. |
+
+Inside the text box or select, the arrow keys belong to the control, as in a cell editor. **Escape** returns focus to the filter cell; **Tab** leaves the grid (the controls are not Tab stops).
 
 ### List view
 
@@ -97,7 +115,7 @@ Keys pressed in content your `renderCell` puts in a row (inputs, buttons) are le
 | Element | Attributes |
 | :--- | :--- |
 | Viewport | `role="grid"`, `aria-rowcount`, `aria-colcount`, `aria-multiselectable` (true when several rows can be selected), `aria-busy`. |
-| Header rows | `role="row"` with `aria-rowindex`: column-group rows first, then the column header row. |
+| Header rows | `role="row"` with `aria-rowindex`: column-group rows first, then the column header row, then the header filter row (`headerFilters`), whose cells are `role="columnheader"` labelled "Filter &lt;header&gt;". |
 | Data rows | `role="row"`, `aria-rowindex` counted across the whole dataset (page 2 continues after page 1; bottom-pinned rows come after every page), `aria-selected`. Tree-data and row-grouping rows add `aria-level`; rows with children add `aria-expanded`. |
 | Cells and headers | `aria-colindex`, identical for a header and the body cells below it. The system columns (reorder handle, detail-panel toggle, checkbox) come first. |
 | Sorted headers | Only the primary sort column has `aria-sort="ascending"` / `"descending"`; with several sort keys every sorted header also gets an `aria-description` such as "Sorted descending, sort priority 2 of 2". |

@@ -28,6 +28,7 @@
 
 - [Virtualization](Virtualization)
 - [Filtering & Search](Filtering)
+- [Header Filters](Header-Filters)
 - [Sorting & Pagination](Sorting-and-Pagination)
 - [Custom Pagination](Custom-Pagination)
 - [Editing & Reordering](Editing-and-Reordering)
@@ -35,6 +36,7 @@
 - [Clipboard](Clipboard)
 - [Cell Range Selection](Cell-Range-Selection)
 - [Undo & Redo](Undo-Redo)
+- [Fill Handle](Fill-Handle)
 - [Pinning](Pinning)
 - [State Persistence](State-Persistence)
 - [Aggregation & Pivot](Aggregation-and-Pivot)
