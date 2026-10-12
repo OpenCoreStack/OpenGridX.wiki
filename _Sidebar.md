@@ -6,6 +6,7 @@
 - [FAQ & Troubleshooting](FAQ)
 - [API Reference](API-Reference)
 - [Performance](Performance)
+- [Next.js (App Router)](Nextjs)
 
 **Components**
 
@@ -44,6 +45,7 @@
 - [Cell Spanning](Cell-Spanning)
 - [Master-Detail](Master-Detail)
 - [Keyboard & Accessibility](Keyboard-and-Accessibility)
+- [Right-to-Left (RTL)](Right-to-Left)
 - [List View](List-View)
 - [Infinite Scroll](Infinite-Scroll)
 - [Data Source](Data-Source)
