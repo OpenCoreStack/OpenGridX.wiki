@@ -290,4 +290,4 @@ function CustomPagination(props: Record<string, unknown>) {
 ## See Also
 
 - [Custom Pagination Guide](Custom-Pagination) - Detailed examples with Ant Design and MUI
-- [DataGrid Props](https://github.com/OpenCoreStack/OpenGridX/blob/main/lib/types/index.ts) - Full TypeScript definitions
+- [DataGrid Props](https://github.com/OpenCoreStack/OpenGridX/blob/main/lib/types/props.ts) - Full TypeScript definitions
