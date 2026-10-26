@@ -38,6 +38,7 @@
 - [Cell Range Selection](Cell-Range-Selection)
 - [Undo & Redo](Undo-Redo)
 - [Fill Handle](Fill-Handle)
+- [Context Menu](Context-Menu)
 - [Pinning](Pinning)
 - [State Persistence](State-Persistence)
 - [Aggregation & Pivot](Aggregation-and-Pivot)
